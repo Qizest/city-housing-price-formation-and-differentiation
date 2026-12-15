@@ -98,6 +98,7 @@ data_clean/ 目录下包含 7 个按顺序执行的脚本，用于对爬虫采�
 ### 3.3 中间文件与输出目录
 
 所有清洗后的中间文件和最终结果均输出至 data_after_clean/ 目录，保持与 data/ 相同的子目录结构：
+```
 data_after_clean/
 ├── {城市}/
 │   ├── community/
@@ -113,6 +114,7 @@ data_after_clean/
 │       └── ...（同上结构）
 ├── 完整小区数据.csv          # 步骤7最终输出
 └── 完整房源数据.csv          # 步骤7最终输出
+```
 
 ### 3.4 执行顺序与示例
 
@@ -169,6 +171,7 @@ feature_engineering/ 目录下包含 1 个核心脚本，用于构造派生特�
 
 所有输出文件保存在 feature_engineering/modeling_data/ 下，按 {城市}_{房源类型} 分组（如 杭州_二手房、杭州_租房），每组输出 3 个表：
 
+```
 feature_engineering/modeling_data/
 ├── 杭州_二手房/
 │   ├── 杭州_二手房_complete.csv    # 完整合并表（房源+小区所有字段）
@@ -179,6 +182,7 @@ feature_engineering/modeling_data/
 ├── 金华_二手房/
 │   └── ...
 └── 特征工程汇总.csv               # 各组样本数汇总
+```
 
 | 派生特征 | 计算方式 |
 |----------|----------|
@@ -221,6 +225,7 @@ EDA/ 目录下包含 3 个分析脚本，用于对特征工程输出的数据进
 ### 5.3 输出目录与文件
 
 所有输出文件保存在 EDA/results/ 下：
+```
 EDA/results/
 ├── 分布统计/
 │   ├── 房源/
@@ -254,6 +259,7 @@ EDA/results/
         └── 租房/
             ├── 租房_连续变量_城市间ANOVA差异.csv
             └── 租房_连续变量_Tukey事后检验详细.csv
+```
 
 ### 5.4 各脚本输出说明
 
@@ -299,6 +305,7 @@ cluster/ 目录下包含 3 个脚本，用于聚类前的特征诊断以及两�
 
 ### 6.3 输出目录与文件
 
+```
 cluster/
 ├── feature_diagnostic_results/
 │   ├── {城市}_{类型}/
@@ -321,6 +328,7 @@ cluster/
     │   ├── {城市}_{类型}_簇解读表.csv
     │   └── {城市}_{类型}_聚类标签.csv
     └── KPrototypes聚类汇总.csv
+```
 
 ### 6.4 各脚本说明
 
@@ -373,6 +381,7 @@ regression/ 目录下包含 3 个脚本，用于回归建模的数据准备、�
 
 ### 7.3 输出目录与文件
 
+```
 regression/
 ├── modeling_data/ # 数据准备阶段输出
 │ ├── {城市}{类型}/
@@ -395,6 +404,7 @@ regression/
 ├── {城市}{类型}coefficients.csv
 ├── {城市}{类型}_summary.csv
 └── 所有模型汇总.csv
+```
 
 ### 7.4 各脚本说明
 
@@ -436,6 +446,7 @@ prediction/ 目录下包含 1 个核心脚本，用于训练全局预测模型�
 
 ### 8.3 输出目录与文件
 
+```
 prediction/prediction_results/
 ├── 二手房/
 │ ├── 二手房_预测性能.csv
@@ -446,6 +457,7 @@ prediction/prediction_results/
 │ ├── 租房_特征重要性.csv
 │ └── 租房_特征重要性.png
 └── 全局预测汇总.csv
+```
 
 ### 8.4 各脚本说明
 
